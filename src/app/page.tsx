@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, ChevronDown, Film, Fingerprint, Globe, Megaphone, PenTool, Target } from "lucide-react";
 import HomeMotion from "./HomeMotion";
+import SiteHeader from "@/components/SiteHeader";
 import s from "./home.module.css";
 import "@fontsource/inter-tight/400.css";
 import "@fontsource/inter-tight/500.css";
@@ -14,11 +15,6 @@ const at = (x: number, y: number, w?: number, h?: number) =>
 
 const portrait = "/assets/chenitha-cutout.webp";
 const thumbs = ["The Weeknd Design 03.webp", "Travis Scott Design 05.png", "Billie Eilish 04.webp"];
-const socials = [
-  ["Bē", "Behance", "https://www.behance.net/chenithakodithu"],
-  ["Up", "Upwork", "https://www.upwork.com/freelancers/~0109ab4d61d2de81b0"],
-  ["fi", "Fiverr", "https://www.fiverr.com/s/qbjaReV"]
-];
 const skills = [[Fingerprint, "Identity"], [Target, "Strategy"], [PenTool, "Graphics"], [Globe, "Web"], [Film, "Motion"], [Megaphone, "Social"]] as const;
 const services = [
   { a: "Visual", b: "identity", text: "We design visual systems that feel right, stand out, and stay relevant over time", tone: "cream", x: 13, y: 539 },
@@ -54,22 +50,13 @@ export default function Home() {
         <Image data-parallax="6" src={portrait} alt="" fill sizes="100vw" />
       </div>
 
+      <SiteHeader />
+
       <div className={s.frame} data-frame>
         <section className={s.hero} id="top" data-hero>
           <div className={s.watermark} data-depth="-18" aria-hidden="true">BLOOM</div>
           <div className={s.heroPortrait} data-depth="14">
             <div data-portrait><Image src={portrait} alt="Chenitha Kodithuwakku, founder of Bloom Creatives" fill priority sizes="(max-width: 900px) 100vw, 50vw" /></div>
-          </div>
-
-          <Link className={`${s.abs} ${s.logo}`} style={at(13, 19)} href="/" data-intro>
-            <Image src="/assets/Bloom%20White%20Symbol%20Removebg.png" alt="" width={32} height={32} />Bloom
-          </Link>
-          <nav className={`${s.abs} ${s.nav}`} style={at(218, 12, 223, 27)} aria-label="Main navigation" data-intro>
-            <a className={s.navActive} href="#top">Home</a><a href="#about">About us</a><a href="#services">Services</a>
-            <Link href="/gallery">Cases</Link><Link href="/contact">Contact</Link>
-          </nav>
-          <div className={`${s.abs} ${s.socials}`} style={at(557, 15)} data-intro>
-            {socials.map(([mark, name, href]) => <a key={name} href={href} aria-label={name} target="_blank" rel="noreferrer">{mark}</a>)}
           </div>
 
           <span className={`${s.abs} ${s.kicker}`} style={at(20, 70)} data-intro>Creative<br />Agency</span>
