@@ -31,8 +31,7 @@
     "react-dom": "latest",
     "sass": "latest",
     "three": "latest",
-    "@fontsource/montserrat": "^6.0.2",
-    "@fontsource/poppins": "^6.0.0"
+    "@fontsource/inter-tight": "^6.0.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
