@@ -6,7 +6,7 @@
 
 An independent creative studio creating distinctive brand identities, visual campaigns and digital experiences.
 
-[Website](https://bloom-creatives.pages.dev/) · [Repository](https://github.com/chenitha-co/bloomcreatives) · [Report an issue](https://github.com/chenitha-co/bloomcreatives/issues)
+[Website](https://bloom-creatives.pages.dev/) · [Repository](https://github.com/chenitha-co/bloom-creatives) · [Report an issue](https://github.com/chenitha-co/bloom-creatives/issues)
 
 ![Status](https://img.shields.io/badge/status-in%20development-8c63ff)
 ![Framework](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
@@ -19,34 +19,24 @@ An independent creative studio creating distinctive brand identities, visual cam
 
 ## About
 
-**Bloom Creatives** is a creative studio based in Sri Lanka, working with brands and ideas worldwide. This repository contains the source code for the Bloom Creatives website.
+**Bloom Creatives** is a creative studio based in Sri Lanka, working with brands and ideas worldwide. This repository contains the Bloom Creatives website source code.
 
-The application is built with the Next.js App Router, React and TypeScript. Its motion system combines GSAP, ScrollTrigger, Framer Motion and Lenis for smooth scrolling, scroll-linked effects and interface transitions. Motion preferences are respected for visitors who prefer reduced animation.
-
-## Features
-
-- Responsive website experience for the Bloom Creatives studio.
-- Smooth scrolling and scroll-triggered motion effects.
-- Component-level transitions and interactive UI animation.
-- Brand artwork and media maintained in the project assets.
-- Accessibility support for reduced-motion preferences.
-- Cloudflare Workers deployment configuration.
+The application uses the Next.js App Router with TypeScript and React. Motion is handled through GSAP, ScrollTrigger, Framer Motion and Lenis, while respecting the visitor's reduced-motion accessibility preference. The website includes home, about, contact, feedback, gallery, pricing, services and store routes. Existing artwork and media are maintained in the repository's assets directory.
 
 ## Technology
 
-| Technology | Purpose |
-| --- | --- |
-| Next.js | Application framework and routing |
-| React | User interface |
-| TypeScript | Typed application code |
-| Tailwind CSS / Sass | Styling |
-| GSAP + ScrollTrigger | Timeline and scroll-linked animation |
-| Framer Motion | React interface transitions |
-| Lenis | Smooth scrolling |
-| Three.js | 3D experiences |
-| Supabase | Backend integration |
-| OpenNext for Cloudflare | Cloudflare Workers adapter |
-| Wrangler | Development and deployment CLI |
+- **Next.js** — application framework and routing
+- **React** — user interface
+- **TypeScript** — typed application code
+- **Tailwind CSS / Sass** — styling
+- **GSAP + ScrollTrigger** — timeline-based and scroll-linked animation
+- **Framer Motion** — React component and interface transitions
+- **Lenis** — smooth scrolling, synchronized with GSAP ScrollTrigger
+- **Three.js** — 3D experiences
+- **Supabase** — backend integration
+- **Lucide React** — interface icons
+- **OpenNext for Cloudflare** — Cloudflare Workers adapter
+- **Wrangler** — Cloudflare development and deployment CLI
 
 ## Getting started
 
@@ -56,22 +46,22 @@ The application is built with the Next.js App Router, React and TypeScript. Its 
 - npm
 - Git
 
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/chenitha-co/bloomcreatives.git
-cd bloomcreatives
+git clone https://github.com/chenitha-co/bloom-creatives.git
+cd bloom-creatives
 ```
 
-### Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Configure environment variables
+### 3. Configure environment variables
 
-Copy `.env.example` to `.env.local`:
+Copy the example file:
 
 ```bash
 cp .env.example .env.local
@@ -83,9 +73,9 @@ On Windows PowerShell:
 Copy-Item .env.example .env.local
 ```
 
-Add credentials only for services you configure. Never commit API keys, access tokens or private credentials. Supabase variables are optional for work that does not use Supabase.
+Add the values for the services you configure. Never commit real credentials, access tokens, or private keys. The Supabase variables are optional for tasks that do not use Supabase.
 
-### Run locally
+### 4. Start the development server
 
 ```bash
 npm run dev
@@ -97,64 +87,79 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Build the Next.js application |
-| `npm run start` | Run the production server |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Check TypeScript types |
-| `npm run cf:build` | Build for Cloudflare Workers |
-| `npm run cf:preview` | Preview the Cloudflare Worker locally |
-| `npm run cf:deploy` | Deploy using Wrangler |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a standard Next.js production build |
+| `npm run start` | Run the production Next.js server |
+| `npm run lint` | Run ESLint across the project |
+| `npm run typecheck` | Check TypeScript without emitting files |
+| `npm run cf:build` | Build the application for Cloudflare Workers using OpenNext |
+| `npm run cf:preview` | Build and preview the Cloudflare Worker locally |
+| `npm run cf:deploy` | Build and deploy the Worker using Wrangler |
+| `npm run cf:typegen` | Generate Wrangler environment types |
 
-## Motion and accessibility
+## Cloudflare deployment
 
-GSAP and ScrollTrigger handle scroll-linked animation, Framer Motion handles React transitions, and Lenis provides smooth scrolling. Keep animation purposeful and performant, and respect the user's `prefers-reduced-motion` setting.
+This project uses **OpenNext for Cloudflare** and deploys as a **Cloudflare Worker**, not as a static Pages/Jekyll site.
 
-## Deployment
+1. In Cloudflare, open **Workers & Pages**.
+2. Create a Worker and connect this GitHub repository using the Workers Builds flow.
+3. Use the `main` branch for production.
+4. Set the build command to `npm run cf:build`.
+5. Set the deploy command to `npx opennextjs-cloudflare deploy`.
+6. Set the root directory to the repository root.
+7. Configure the required production environment variables in the Worker settings.
+8. Confirm that the Worker has the required bindings and assets configuration from `wrangler.jsonc`.
 
-The project is configured for Cloudflare Workers through OpenNext.
+For a local deployment, authenticate Wrangler first, configure the production environment variables, then run:
 
-1. Connect this GitHub repository in Cloudflare Workers Builds.
-2. Select the `main` branch for production.
-3. Set the build command to `npm run cf:build`.
-4. Set the deploy command to `npx opennextjs-cloudflare deploy`.
-5. Configure the required environment variables and bindings.
-6. Review `wrangler.jsonc` before deploying.
+```bash
+npm run cf:deploy
+```
 
-Documentation: [OpenNext Cloudflare](https://opennext.js.org/cloudflare) · [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
-
-## Design direction
-
-Preserve the established BLOOM CREATIVES visual identity. Do not change the existing palette, typography, layouts, animations, content or artwork as part of unrelated maintenance work. Keep the design consistent with the current black, white and grey direction.
+See the [OpenNext Cloudflare guide](https://opennext.js.org/cloudflare) and [Cloudflare Workers Builds documentation](https://developers.cloudflare.com/workers/ci-cd/builds/).
 
 ## Repository structure
 
 ```text
-bloomcreatives/
-├── assets/                 # Brand artwork and media
-├── public/                 # Public files
+bloom-creatives/
+├── assets/                  # Existing project artwork and media
+├── public/                  # Public files served by Next.js
 ├── src/
-│   ├── app/                # App Router pages and global styles
-│   ├── components/         # Shared UI components
-│   └── lib/                # Shared utilities and integrations
-├── scripts/                # Project scripts
-├── .github/workflows/      # CI workflows
-├── package.json
+│   ├── app/                 # App Router pages and global styles
+│   ├── components/          # Shared UI components
+│   └── lib/                 # Shared utilities and integrations
+├── scripts/                 # Asset preparation scripts
+├── .github/workflows/       # CI quality checks
+├── AGENTS.md                # Instructions for AI coding agents
 ├── next.config.ts
 ├── open-next.config.ts
-└── wrangler.jsonc
+├── wrangler.jsonc
+├── package.json
+└── tsconfig.json
 ```
 
-The repository may contain additional folders and files. Preserve existing assets and configuration unless a change is explicitly requested.
+The repository may contain additional route and component folders. Keep existing assets and files unless a change has been explicitly requested and its impact has been checked.
+
+## Design direction
+
+Preserve the existing Bloom Creatives visual identity and the exact established design treatments. Do not change the palette, typography, layouts, animations, content, or artwork as part of unrelated maintenance work. See [AGENTS.md](AGENTS.md) for the mandatory project rules.
+
+## Environment variables
+
+See [`.env.example`](.env.example). Never commit real credentials. Only variables prefixed with `NEXT_PUBLIC_` are exposed to the browser; do not put secrets in them.
+
+## Contributing
+
+This is a proprietary project. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting suggestions or changes. A GitHub fork does not grant permission to reuse Bloom Creatives' code, brand identity, artwork or assets outside the permissions stated in [LICENSE.md](LICENSE.md).
 
 ## Security
 
-Do not publish credentials, private keys or vulnerability details in public issues. Keep secrets in environment variables and configure them through the deployment platform.
+Please do not publish credentials or vulnerabilities in public issues. Read [SECURITY.md](SECURITY.md) for responsible reporting guidance.
 
 ## Credits
 
-Created and maintained for **BLOOM CREATIVES**.
+Created and maintained for **Bloom Creatives**.
 
-## License
+## License and usage
 
-This is a proprietary project. All rights are reserved unless written permission is granted. Third-party dependencies remain subject to their respective licenses.
+The project is proprietary and all rights are reserved unless written permission is granted. See [LICENSE.md](LICENSE.md) for the terms. Third-party dependencies remain subject to their own licenses.
