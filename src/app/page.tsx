@@ -1,108 +1,110 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import { ArrowRight, Fingerprint, Globe, Image as ImageIcon, Megaphone, PenTool } from "lucide-react";
+import SearchBar from "./SearchBar";
+import s from "./home.module.css";
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
 
-const services = [
-  { number: "01", title: "Brand strategy", detail: "We define a clear direction, positioning and a practical system that gives your brand room to grow." },
-  { number: "02", title: "Visual identity", detail: "We create a visual language that gives your brand a clear form — from logo and typography to colour, graphic elements and image direction. Every detail works together to build a recognisable identity." },
-  { number: "03", title: "Social media marketing", detail: "We shape consistent social content and campaign visuals that help your brand stay recognisable, relevant and connected to its audience." }
+const chips = [["Branding", "/services"], ["Posters", "/gallery"], ["Design", "/services"], ["Templates", "/store"]];
+const strip = [[Fingerprint, "Identity"], [ImageIcon, "Posters"], [Megaphone, "Social"], [Globe, "Web"], [PenTool, "Graphics"]] as const;
+const cards = [
+  { title: "Web Design", href: "/services", art: "ring" },
+  { title: "Branding", href: "/services", art: "blades" },
+  { title: "Graphic", href: "/gallery", art: "wave" }
 ];
+const posters = [
+  ["Party Poster.webp", "Illumination Inside event poster"],
+  ["The Weeknd Design 03.webp", "The Weeknd music poster"],
+  ["Centrak Cee 01.webp", "Central Cee music poster"],
+  ["Travis Scott Design 05.png", "Travis Scott music poster"]
+];
+
+function Art({ kind }: { kind: string }) {
+  const id = `g-${kind}`;
+  return (
+    <svg viewBox="0 0 120 90" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#cfe0ff" /><stop offset=".35" stopColor="#3b3fd1" />
+          <stop offset=".65" stopColor="#8fc7ff" /><stop offset="1" stopColor="#e7b9ef" />
+        </linearGradient>
+      </defs>
+      {kind === "ring" && <g fill="none" stroke={`url(#${id})`} strokeLinecap="round">
+        <path strokeWidth="9" opacity=".35" d="M22 44C18 14 55 8 62 34S112 30 108 58 70 92 52 72 26 70 22 44Z" />
+        <path strokeWidth="2.5" d="M18 42C16 12 58 4 66 34S116 28 112 60 68 96 50 74 20 72 18 42Z" />
+        <path strokeWidth="1.5" d="M28 46C30 24 52 18 58 38S100 38 102 56 74 82 58 66 27 68 28 46Z" />
+      </g>}
+      {kind === "blades" && <g fill={`url(#${id})`}>
+        <path d="M46-8C30 24 24 56 42 58S70 24 74-8Z" />
+        <path opacity=".85" d="M70-8C50 30 66 86 86 88S90 30 92-8Z" />
+        <path opacity=".9" d="M72 14C92 0 114-6 128 4V56C104 50 82 38 72 14Z" />
+      </g>}
+      {kind === "wave" && <g fill="none" stroke={`url(#${id})`} strokeLinecap="round">
+        <path strokeWidth="16" opacity=".3" d="M20-6C24 30 48 52 70 40S98 40 128 62" />
+        <path strokeWidth="3" d="M14-6C16 34 46 62 72 46S100 46 128 74" />
+        <path strokeWidth="2" d="M28-6C34 24 50 40 68 32S102 28 128 48" />
+        <path strokeWidth="1" d="M22-4C24 28 50 54 72 40S96 36 128 58" />
+      </g>}
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="bloom-editorial">
-      <SiteHeader />
-
-      <section className="editorial-hero">
-        <div className="editorial-hero-copy">
-          <p className="editorial-kicker"><span /> Independent creative studio · Sri Lanka</p>
-          <h1>Clarity first.<br/>Then the <em>system.</em></h1>
-          <p className="editorial-lead">We build clear visual identities and digital experiences that help ambitious brands move forward.</p>
-          <div className="editorial-actions">
-            <Link href="/contact" className="editorial-pill editorial-pill-light">Start a project <span><ArrowUpRight size={16}/></span></Link>
-            <Link href="/gallery" className="editorial-pill editorial-pill-dark">View our work</Link>
+    <main className={s.page}>
+      <section className={s.hero}>
+        <header className={s.header}>
+          <Link className={s.logo} href="/">BLOOM</Link>
+          <nav aria-label="Main navigation">
+            <Link className={s.active} href="/">Home</Link><Link href="/services">Services</Link>
+            <Link href="/pricing">Pricing</Link><Link href="/about">About</Link>
+          </nav>
+          <div className={s.headerActions}>
+            <Link href="/gallery">Gallery</Link><Link href="/contact">Let&apos;s Talk</Link>
           </div>
-        </div>
-        <div className="editorial-portrait" aria-label="BLOOM CREATIVES founder portrait">
-          <Image src="/assets/chenitha-portrait.png" alt="Creative portrait for BLOOM CREATIVES" fill priority sizes="(max-width: 800px) 90vw, 48vw"/>
-        </div>
-        <div className="editorial-recognition">
-          <div className="editorial-recognition-image">
-            <Image src="/assets/chenitha-portrait.png" alt="BLOOM CREATIVES portrait detail" fill sizes="100px"/>
-          </div>
-          <div className="editorial-recognition-copy"><strong>Recognition</strong><span>Distinctive visual systems built to make brands remembered.</span></div>
-          <span className="editorial-recognition-dot">↗</span>
-        </div>
-        <div className="editorial-hero-stats">
-          <article><strong>100%</strong><span>Tailored direction</span><p>Every detail shaped around your brand.</p></article>
-          <article><strong>360°</strong><span>Connected thinking</span><p>One clear system across every touchpoint.</p></article>
-        </div>
-        <div className="editorial-side-note"><span>01 / 03</span><span>Strategy<br/>to identity<br/>to impact.</span></div>
-        <div className="editorial-wordmark" aria-hidden="true">BLOOM</div>
+        </header>
+        <h1>Unleash Creativity<br />with Bloom Magic</h1>
+        <p className={s.lead}>Transform ideas into stunning brand visuals effortlessly with the<br /> power of thoughtful design.</p>
+        <SearchBar />
+        <div className={s.chips}>{chips.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</div>
+        <ul className={s.strip}>{strip.map(([Icon, label]) => <li key={label}><Icon aria-hidden="true" />{label}</li>)}</ul>
       </section>
 
-      <section className="editorial-services" id="services">
-        <div className="editorial-section-intro">
-          <h2>Clear systems for<br/>brand growth.</h2>
-          <p>Strategy, identity, content and digital experiences — connected into one recognisable brand system.</p>
-        </div>
-        <div className="editorial-service-list">
-          {services.map((service, index) => (
-            <details className="editorial-service-row" key={service.number} open={index === 1}>
-              <summary>
-                <span className="editorial-number">[{service.number}]</span>
-                <h3>{service.title}</h3>
-                <span className="editorial-plus"><Plus size={17}/></span>
-              </summary>
-              <div className="editorial-service-expanded">
-                <p>{service.detail}</p>
-                {index === 1 && <Link href="/contact" className="editorial-pill editorial-pill-light">Start a project <span><ArrowUpRight size={16}/></span></Link>}
-              </div>
-            </details>
+      <section className={s.talking}>
+        <h2>Let Your Design Do the Talking</h2>
+        <p>Make a powerful impression with visuals that speak louder<br /> than words, conveying your brand’s story effortlessly.</p>
+        <div className={s.cards}>
+          {cards.map((card) => (
+            <Link key={card.title} className={s.card} href={card.href}>
+              <div className={s.art}><Art kind={card.art} /><h3>{card.title}</h3><ArrowRight aria-hidden="true" /></div>
+              <p>Make a lasting impression with<br /> visuals that tell your story.</p>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className="editorial-statement">
-        <p className="editorial-studio-label">BLOOM<br/>CREATIVES</p>
-        <h2>We shape brands with clarity and structure into recognition that lasts.</h2>
-        <p className="editorial-statement-note">Creative thinking, considered design and consistent execution — built around your next chapter.</p>
-        <div className="editorial-metrics">
-          <article className="editorial-metric editorial-metric-image">
-            <strong>100%</strong><span>Tailored direction</span><p>Every visual decision is made around your brand, not a template.</p>
-          </article>
-          <article className="editorial-metric editorial-metric-light">
-            <strong>50+</strong><span>Creative explorations</span><p>Ideas shaped into distinctive visual outcomes.</p>
-          </article>
-          <article className="editorial-metric editorial-metric-image editorial-metric-second">
-            <strong>360°</strong><span>Connected thinking</span><p>One coherent experience across every touchpoint.</p>
-          </article>
+      <section className={s.trends}>
+        <h2>Explore the Latest Design Trends</h2>
+        <p>Explore the latest design trends, from minimalism to vibrant<br /> and futuristic styles.</p>
+        <div className={s.posters}>
+          {posters.map(([file, alt]) => (
+            <Link key={file} href="/gallery"><Image src={`/assets/posters/${file}`} alt={alt} fill sizes="(max-width: 700px) 50vw, 25vw" /></Link>
+          ))}
         </div>
       </section>
 
-      <section className="editorial-memory">
-        <div className="editorial-memory-copy">
-          <p className="editorial-kicker">Design with intention</p>
-          <h2>Clear brands stay<br/>in memory.</h2>
-          <div className="editorial-memory-stats">
-            <article><span>Identity focus</span><strong>100%</strong><i/></article>
-            <article><span>Creative direction</span><strong>360°</strong><i/></article>
-          </div>
-        </div>
-        <div className="editorial-memory-portrait">
-          <Image src="/assets/chenitha-portrait.png" alt="BLOOM CREATIVES portrait" fill sizes="(max-width: 800px) 80vw, 34vw"/>
-        </div>
-        <div className="editorial-memory-note">
-          <p>Strong brands are built through clarity, consistency and thoughtful design. Every element has a purpose, every detail belongs, and every touchpoint works as part of one recognisable system.</p>
-          <p>From the first idea to the final execution, we create visual experiences that make brands easier to recognise and remember.</p>
-          <Link href="/contact" className="editorial-pill editorial-pill-light">Start a project <span><ArrowUpRight size={16}/></span></Link>
-        </div>
-        <div className="editorial-memory-word" aria-hidden="true">BLOOM</div>
-      </section>
-
-      <SiteFooter />
+      <footer className={s.footer}>
+        <span>© {new Date().getFullYear()} BLOOM CREATIVES</span>
+        <nav aria-label="Footer navigation">
+          <Link href="/store">Digital Store</Link><Link href="/feedback">Feedback</Link><Link href="/contact">Contact</Link>
+          <a href="https://www.behance.net/chenithakodithu" target="_blank" rel="noreferrer">Behance</a>
+        </nav>
+      </footer>
     </main>
   );
 }
