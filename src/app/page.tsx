@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { ArrowUpRight, ChevronDown, Film, Fingerprint, Globe, Megaphone, PenTool, Target } from "lucide-react";
 import HomeMotion from "./HomeMotion";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import s from "./home.module.css";
 import "@fontsource/inter-tight/400.css";
 import "@fontsource/inter-tight/500.css";
@@ -134,12 +135,9 @@ export default function Home() {
           <p className={`${s.abs} ${s.small} ${s.justify}`} style={at(13, 815, 164)} data-reveal>We don’t offer a fixed set of services — we combine the right tools to solve your specific goals. From strategy to execution, everything we do is focused on growth, clarity, and real results.</p>
           <Link className={`${s.abs} ${s.pill} ${s.outline}`} style={at(13, 853, 84, 22)} href="/gallery" data-reveal>View our work <Arrow /></Link>
         </div>
+        <SiteFooter />
       </div>
 
-      <footer className={s.footer}>
-        <span>© {new Date().getFullYear()} BLOOM CREATIVES</span>
-        <Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/feedback">Feedback</Link>
-      </footer>
     </HomeMotion>
   );
 }

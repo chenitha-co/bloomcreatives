@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import "./site-footer.css";
 
 export default function SiteFooter() {
   return <footer className="of">
