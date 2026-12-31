@@ -9,25 +9,29 @@ export default function ContactForm() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", service: "", message: "" });
 
-
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     setBusy(true);
     setStatus("Sending your enquiry securely…");
     try {
+      if (!SUPABASE_URL || !supabaseHeaders.apikey) {
+        throw new Error("The enquiry form is temporarily unavailable. Please email bloom.creativesss@gmail.com.");
+      }
       const payload = {
         name: form.name.trim(),
         email: form.email.trim(),
         service: form.service.trim(),
         message: form.message.trim()
       };
-      const dbResponse = await fetch(`${SUPABASE_URL}/rest/v1/contact_messages`, {
+      const dbResponse = await fetch(`${SUPABASE_URL}/rest/v1/client_requests`, {
         method: "POST",
         headers: { ...supabaseHeaders, Prefer: "return=minimal" },
         body: JSON.stringify(payload)
       });
-      const dbBody = dbResponse.ok ? null : await dbResponse.text();
+      if (!dbResponse.ok) {
+        throw new Error("Your enquiry could not be saved. Please try again or email bloom.creativesss@gmail.com.");
+      }
 
       const emailResponse = await fetch(`${SUPABASE_URL}/functions/v1/send-contact-email`, {
         method: "POST",
@@ -35,19 +39,10 @@ export default function ContactForm() {
         body: JSON.stringify(payload)
       });
       const emailBody = await emailResponse.json().catch(() => ({}));
-      if (!emailResponse.ok || !emailBody.success) {
-        if (dbResponse.ok) {
-          setForm({ name: "", email: "", service: "", message: "" });
-          setStatus("Your enquiry has been saved. Email notification could not be sent right now, but the studio can still review your message.");
-        } else {
-          throw new Error(emailBody.error || dbBody || "Your message could not be delivered. Please try again.");
-        }
-      } else {
-        setForm({ name: "", email: "", service: "", message: "" });
-        setStatus(dbResponse.ok
-          ? "Thank you — your enquiry has been sent successfully."
-          : "Your email was sent successfully. The dashboard copy could not be saved.");
-      }
+      setForm({ name: "", email: "", service: "", message: "" });
+      setStatus(emailResponse.ok && emailBody.success
+        ? "Thank you — your enquiry has been sent successfully."
+        : "Your enquiry has been received. The studio email alert is temporarily unavailable.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     } finally {
