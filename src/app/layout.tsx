@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ScrollEffects from "@/components/ScrollEffects";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://bloom-creatives.pages.dev"),
   title: {
@@ -17,8 +19,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large" }
   },
   icons: {
-    icon: "/assets/favicon-large.svg",
-    shortcut: "/assets/favicon-large.svg"
+    icon: `${basePath}/assets/favicon-large.svg`,
+    shortcut: `${basePath}/assets/favicon-large.svg`
   },
   openGraph: {
     title: "BLOOM CREATIVES",
@@ -26,13 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "BLOOM CREATIVES",
-    images: [{ url: "/assets/Orginal Logo Symbol 04.png", alt: "BLOOM CREATIVES" }]
+    images: [{ url: `${basePath}/assets/Orginal Logo Symbol 04.png`, alt: "BLOOM CREATIVES" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "BLOOM CREATIVES",
     description: "Designing the next visual era.",
-    images: ["/assets/Orginal Logo Symbol 04.png"]
+    images: [`${basePath}/assets/Orginal Logo Symbol 04.png`]
   }
 };
 
