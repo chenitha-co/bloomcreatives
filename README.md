@@ -6,7 +6,7 @@
 
 An independent creative studio creating distinctive brand identities, visual campaigns and digital experiences.
 
-[Website](https://bloom-creatives.pages.dev/) · [Repository](https://github.com/chenitha-co/bloom-creatives) · [Report an issue](https://github.com/chenitha-co/bloom-creatives/issues)
+[Website](https://bloomcreatives.pages.dev/) · [Repository](https://github.com/chenitha-co/bloomcreatives) · [Report an issue](https://github.com/chenitha-co/bloomcreatives/issues)
 
 ![Status](https://img.shields.io/badge/status-in%20development-8c63ff)
 ![Framework](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
@@ -49,7 +49,7 @@ The application uses the Next.js App Router with TypeScript and React. Motion is
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/chenitha-co/bloom-creatives.git
+git clone https://github.com/chenitha-co/bloomcreatives.git
 cd bloom-creatives
 ```
 
