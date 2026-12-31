@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 // GitHub Pages serves the site from /bloomcreatives as static files.
-// These settings apply only when GITHUB_PAGES=true, so the Cloudflare build is unchanged.
-const isPages = process.env.GITHUB_PAGES === "true";
-const basePath = isPages ? "/bloomcreatives" : "";
+// Static export applies only on GitHub Pages and Cloudflare Pages, so the Workers build is unchanged.
+// Cloudflare Pages sets CF_PAGES=1; it serves the same static export from the domain root.
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const isPages = isGitHubPages || process.env.CF_PAGES === "1";
+const basePath = isGitHubPages ? "/bloomcreatives" : "";
 
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
