@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import SiteHeader from "@/components/SiteHeader";
+import PageHero from "@/components/PageHero";
 import SiteFooter from "@/components/SiteFooter";
 
 const services = [
@@ -15,12 +15,9 @@ const services = [
 export const metadata = { title: "Creative Design Services", description: "Explore BLOOM CREATIVES services including brand identity, posters, social media, print, website and clothing design." };
 
 export default function ServicesPage() {
-  return <main className="inner-page">
-    <SiteHeader/>
+  return <main className="inner-page ot">
+    <PageHero kicker="WHAT BLOOM CAN CREATE WITH YOU" title={<>Thoughtful work.<br/><span>Made with purpose.</span></>} lead="From the first idea to the final visual, every project is shaped with care, clarity and attention to detail. Explore the creative services available for your next idea."/>
     <section className="section-wrap service-page">
-      <p className="eyebrow">WHAT BLOOM CAN CREATE WITH YOU</p>
-      <h1>Thoughtful work.<br/><span>Made with purpose.</span></h1>
-      <p className="page-lead">From the first idea to the final visual, every project is shaped with care, clarity and attention to detail. Explore the creative services available for your next idea.</p>
       <div className="service-catalog">
         {services.map(service => <article className="service-entry" key={service.no}>
           <span>{service.no}</span>

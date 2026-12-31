@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import { useMemo, useState } from "react";
-import SiteHeader from "@/components/SiteHeader";
+import PageHero from "@/components/PageHero";
 import SiteFooter from "@/components/SiteFooter";
 
 const freeItems = [
@@ -21,15 +20,10 @@ const categories = ["All", "Event", "CV", "Project", "Proposal", "Social", "Busi
 export default function StorePage() {
   const [category, setCategory] = useState("All");
   const visibleItems = useMemo(() => category === "All" ? freeItems : freeItems.filter(item => item.category === category), [category]);
-  return <main className="inner-page store-page">
-    <SiteHeader/>
-    <section className="section-wrap store-hero">
-      <Link className="text-link" href="/"><ArrowLeft size={15}/> BACK HOME</Link>
-      <p className="eyebrow">BLOOM CREATIVES — DIGITAL STORE</p>
-      <h1>Useful things.<br/><span>Beautifully made.</span></h1>
-      <p className="page-lead">Explore thoughtfully designed digital resources and editable Canva templates, each with its own colour direction.</p>
-      <a className="store-scroll-link" href="#free-templates">EXPLORE THE COLLECTION <ArrowUpRight size={15}/></a>
-    </section>
+  return <main className="inner-page ot store-page">
+    <PageHero kicker="BLOOM CREATIVES — DIGITAL STORE" title={<>Useful things.<br/><span>Beautifully made.</span></>} lead="Explore thoughtfully designed digital resources and editable Canva templates, each with its own colour direction.">
+      <a className="ph-button" href="#free-templates">Explore the collection <ArrowUpRight size={15}/></a>
+    </PageHero>
     <section className="section-wrap store-section" id="free-templates">
       <div className="store-section-heading"><div><p className="eyebrow">01 — TEMPLATE COLLECTION</p><h2>Made to <span>make.</span></h2></div><p>Choose a layout, open it in Canva,<br/>and customise it your way.</p></div>
       <div className="store-categories" aria-label="Filter templates by category">

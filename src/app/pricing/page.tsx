@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import SiteHeader from "@/components/SiteHeader";
+import PageHero from "@/components/PageHero";
 import SiteFooter from "@/components/SiteFooter";
 
 const prices = [
@@ -19,12 +19,9 @@ const prices = [
 export const metadata = { title: "Design Services & Pricing", description: "Explore starting prices for BLOOM CREATIVES design services in LKR and USD." };
 
 export default function PricingPage() {
-  return <main className="inner-page">
-    <SiteHeader/>
+  return <main className="inner-page ot">
+    <PageHero kicker="CLEAR STARTING POINTS. THOUGHTFUL DESIGN." title={<>Good design<br/><span>has value.</span></>} lead="Explore starting prices for selected creative services. Every project is different, so the final quote is confirmed after understanding your scope and requirements."/>
     <section className="section-wrap pricing-page">
-      <p className="eyebrow">CLEAR STARTING POINTS. THOUGHTFUL DESIGN.</p>
-      <h1>Good design<br/><span>has value.</span></h1>
-      <p className="page-lead">Explore starting prices for selected creative services. Every project is different, so the final quote is confirmed after understanding your scope and requirements.</p>
       <div className="price-grid">
         {prices.map((price, index) => <article className="price-card" key={price.name}>
           <span className="price-index">{String(index + 1).padStart(2, "0")}</span>
