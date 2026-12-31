@@ -148,6 +148,11 @@ Preserve the existing Bloom Creatives visual identity and the exact established 
 
 See [`.env.example`](.env.example). Never commit real credentials. Only variables prefixed with `NEXT_PUBLIC_` are exposed to the browser; do not put secrets in them.
 
+
+## Admin and email setup
+
+See [docs/ADMIN-EMAIL-SETUP.md](docs/ADMIN-EMAIL-SETUP.md) for administrator provisioning, private dashboard access, and email notification setup.
+
 ## Contributing
 
 This is a proprietary project. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting suggestions or changes. A GitHub fork does not grant permission to reuse Bloom Creatives' code, brand identity, artwork or assets outside the permissions stated in [LICENSE.md](LICENSE.md).
