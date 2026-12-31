@@ -44,8 +44,16 @@ export default function FeedbackWall() {
         const body = await response.text();
         throw new Error(body.includes("JWT") ? "Could not connect securely. Please refresh and try again." : "Your feedback could not be submitted. Please check your details and try again.");
       }
+      const emailResponse = await fetch(`${SUPABASE_URL}/functions/v1/send-feedback-email`, {
+        method: "POST",
+        headers: supabaseHeaders,
+        body: JSON.stringify({ name: form.name.trim(), email: form.email.trim(), rating: Number(form.rating), feedback: form.feedback.trim() })
+      });
+      const emailBody = await emailResponse.json().catch(() => ({}));
       setForm({ name: "", email: "", rating: "5", feedback: "" });
-      setStatus("Thank you! Your feedback has been submitted and will appear here after studio approval.");
+      setStatus(emailResponse.ok && emailBody.success
+        ? "Thank you! Your feedback has been submitted for approval."
+        : "Thank you! Your feedback has been submitted for approval. The studio email alert is temporarily unavailable.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     } finally {
