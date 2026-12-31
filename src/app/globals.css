@@ -722,3 +722,19 @@ body{background:#000}
  .editorial-hero-stats span{font-size:6px}
  .editorial-hero-stats p{font-size:6px}
 }
+
+/* Private studio dashboard — reuses the established monochrome theme tokens. */
+.admin-login-wrap{max-width:760px;margin:0 auto;min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.admin-login{max-width:520px}
+.admin-page .admin-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:28px}
+.admin-page .admin-heading h1,.admin-login-wrap h1{font-size:clamp(58px,9vw,112px);line-height:.9;letter-spacing:-.07em;font-weight:400;margin:30px 0}
+.admin-page .admin-heading h1 span,.admin-login-wrap h1 span{color:var(--muted)}
+.admin-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-page .admin-section{margin-top:65px;border-top:1px solid var(--line);padding-top:25px}
+.admin-record{display:flex;justify-content:space-between;gap:25px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--line)}
+.admin-record h2{font-size:18px;font-weight:500;margin:0 0 10px}
+.admin-record p{font-size:13px;line-height:1.8;color:var(--fg);white-space:pre-wrap}
+.admin-record small,.admin-heading>div>p:last-child{font-size:11px;color:var(--muted)}
+.admin-record select{max-width:160px}
+.admin-page button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){.admin-page .admin-heading,.admin-record{flex-direction:column;align-items:stretch}.admin-record .admin-actions{justify-content:space-between}.admin-actions .contact-submit{flex:1}.admin-record select{max-width:none}}
