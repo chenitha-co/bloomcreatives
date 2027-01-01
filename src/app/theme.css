@@ -81,3 +81,15 @@ html body:has(.ot){display:flow-root}
 
 /* Keep small service and price text readable on every screen */
 html body .ot :is(.service-entry,.price-card) :is(p,small,span,a){font-size:max(11px,1em)}
+
+/* Fluid text and spacing: inner pages follow the screen width */
+html body .ot .section-wrap{padding:var(--pad-y) var(--pad-x)!important}
+html body .ot .ph-copy{padding-left:var(--pad-x);padding-right:var(--pad-x)}
+html body .ot .ph-kicker,html body .ot .eyebrow{font-size:var(--t-s)!important}
+html body .ot .ph-lead{font-size:var(--t-m);line-height:1.45;max-width:36em}
+html body .ot .ph-button{font-size:var(--t-m)}
+html body .ot :is(.service-catalog,.price-grid){gap:var(--gap)!important}
+html body .ot :is(.service-entry,.price-card){padding:clamp(18px,1.8vw,34px)!important}
+html body .ot :is(.service-entry,.price-card) h2{font-size:var(--t-l)!important}
+html body .ot :is(.service-entry,.price-card) :is(p,small,span,a){font-size:var(--t-s)}
+html body .ot :is(.service-entry,.price-card) p{font-size:var(--t-m);line-height:1.45}

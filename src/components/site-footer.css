@@ -9,3 +9,7 @@ html body .of h2 span{background:none!important;animation:none!important;color:#
 .of-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;font-size:12px;opacity:.7}
 .of-bottom span:last-child{display:flex;gap:18px}
 @media (max-width:600px){.of{padding-left:16px;padding-right:16px}}
+
+html body .of{padding:var(--pad-y) var(--pad-x) 26px}
+html body .of p{font-size:var(--t-m)}
+html body .of :is(.of-cta,.of-bottom){font-size:var(--t-s)}
