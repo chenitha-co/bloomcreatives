@@ -1,31 +1,27 @@
-.of{container-type:inline-size;padding:var(--pad-y) var(--pad-x) 22px;border-top:1px solid rgba(169,139,255,.18);background:#07060b;color:#fdf6e8;font-family:'Outfit',Arial,sans-serif;text-align:left}
+/* Cream sky fading into a purple landscape with the wordmark behind the hills */
+.of{container-type:inline-size;overflow:hidden;background:linear-gradient(#fdf6e8 0,#fdf6e8 38%,#cbbaf7 62%,#8f6be8 80%,#5b34c4);color:#0b0814;font-family:'Outfit',Arial,sans-serif;text-align:left}
 .of *{box-sizing:border-box}
 .of a{color:inherit;text-decoration:none}
-.of-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--gap)}
-.of-tile{border-radius:22px;border:1px solid rgba(169,139,255,.2);background:#120d24}
+.of-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(20px,3cqi,48px);padding:var(--pad-y) var(--pad-x) 0}
+.of-brand strong{display:flex;align-items:center;gap:8px;font-size:clamp(26px,2.8cqi,36px);font-weight:700}
+.of-brand img{filter:brightness(0)}
+html body .of .of-brand p{max-width:22em;margin:12px 0 20px;font-size:var(--t-s);line-height:1.6;color:#3d3750}
+.of-social{display:flex;flex-wrap:wrap;gap:8px}
+.of .of-social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(45,27,105,.18);color:#1e1145;transition:background-color .25s,color .25s,translate .25s}
+.of .of-social a:hover{background:#5b34c4;color:#fff;translate:0 -3px}
+html body .of h3{margin:0 0 14px;font-family:var(--display)!important;font-weight:600!important;font-size:var(--t-m)!important;letter-spacing:0!important;text-transform:none!important;color:#0b0814!important}
+.of .of-top nav a{display:block;width:max-content;padding:8px 0;font-size:var(--t-s);color:#4d4762;transition:color .25s}
+.of .of-top nav a:hover{color:#5b34c4}
+html body .of .of-copy{margin:clamp(30px,4cqi,56px) 0 0;text-align:center;font-size:var(--t-s);color:#1e1145}
 
-.of-talk{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3.4cqi,44px);background:#fdf6e8;color:#0b0814;border:0}
-html body .of h2{margin:0 0 28px;padding:0;font-family:var(--display)!important;font-weight:700!important;font-size:clamp(32px,4.8cqi,60px)!important;line-height:1.08!important;letter-spacing:-.025em!important;text-transform:none!important;color:#0b0814!important}
-.of .of-cta{display:inline-flex;align-items:center;gap:14px;margin-top:auto;padding:14px 24px;border-radius:99px;background:#5b34c4;color:#fff;font-size:var(--t-m);font-weight:500}
-.of-email{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:var(--t-s);overflow-wrap:anywhere}
-
-.of-pages{padding:clamp(18px,2.4cqi,32px)}
-html body .of h3{margin:0 0 8px;font-family:var(--display)!important;font-weight:500!important;font-size:var(--t-s)!important;letter-spacing:0!important;text-transform:none!important;color:#a98bff!important}
-.of-pages ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:0;padding:0;list-style:none}
-.of-pages a{display:flex;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid rgba(253,246,232,.12);font-size:var(--t-m);font-weight:500;transition:color .25s}
-.of-pages small{font-size:11px;opacity:.5}
-.of-pages svg{margin-left:auto;transition:rotate .3s}
-.of-pages a:hover{color:#a98bff}
-.of a:hover svg{rotate:45deg}
-
-.of-social{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
-.of-social a{display:flex;align-items:center;justify-content:space-between;padding:20px;font-size:var(--t-m);font-weight:500;transition:background-color .25s}
-.of-social a:hover{background:#5b34c4}
-.of-social svg{transition:rotate .3s}
-.of-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;font-size:var(--t-s);opacity:.6}
+.of-scene{position:relative;height:38cqi;margin-top:12px}
+.of-scene b{position:absolute;left:0;right:0;top:0;text-align:center;font-size:35cqi;font-weight:700;line-height:1;letter-spacing:-.05em;color:#fffaf0}
+.of-scene svg{position:absolute;left:0;bottom:0;display:block;width:100%;height:18cqi}
 
 @container (max-width:760px){
-  .of-grid{grid-template-columns:1fr}
-  .of-social{grid-template-columns:1fr 1fr}
+  .of-top{grid-template-columns:1fr 1fr 1fr;gap:20px 12px}
+  .of-brand{grid-column:1/-1;margin-bottom:8px}
 }
-@container (max-width:380px){.of-pages ul{grid-template-columns:1fr}}
+.of .of-social a[aria-label="Fiverr"] svg{width:27px;height:27px}
+/* Taller stacked layout on phones: keep the cream behind the links */
+@container (max-width:760px){.of{background:linear-gradient(#fdf6e8 0,#fdf6e8 66%,#cbbaf7 78%,#8f6be8 89%,#5b34c4)}.of .of-top nav a{color:#332c4a}}

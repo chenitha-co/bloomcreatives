@@ -29,6 +29,7 @@
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "react-icons": "^5.7.0",
     "sass": "latest",
     "three": "latest",
     "@fontsource/inter-tight": "^6.0.2"
