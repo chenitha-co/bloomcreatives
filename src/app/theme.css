@@ -98,3 +98,7 @@ html body .ot :is(.service-entry,.price-card) p{font-size:var(--t-m);line-height
 html body .ot .section-wrap h2 span,html body .ot .text-link{color:#a98bff!important;-webkit-text-fill-color:#a98bff!important}
 html body .ot :is(.contact-form,.feedback-form,.premium-card) h2 span,html body .ot .premium-card h3 span{color:#5b34c4!important;-webkit-text-fill-color:#5b34c4!important}
 html body .ot .contact-aside h2 span,html body .ot .contact-aside .text-link{color:#ded3ff!important;-webkit-text-fill-color:#ded3ff!important}
+
+/* About photo: show the whole image exactly as supplied, with no crop or filter */
+html body .ot .about-portrait{aspect-ratio:895/1120;min-height:0;align-self:start;border-radius:20px;overflow:hidden}
+html body .ot .about-portrait img{object-fit:contain;filter:none!important}
