@@ -156,3 +156,9 @@
   .page .card h3{font-size:28px;line-height:1.08}
   .watermark{font-size:23vw}
 }
+
+/* Laptops: small lift for the tiniest text. Narrower widths keep the scaled sizes so nothing overlaps. */
+@media (min-width:1101px){
+  .page .stat p,.page .profile p,.page .partners p,.work small{font-size:max(10px,calc(var(--u)*5.3))}
+  .page .heroText,.page .small,.page .card p,.page .aside{font-size:max(11px,calc(var(--u)*6.4))}
+}

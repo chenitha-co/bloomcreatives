@@ -56,7 +56,7 @@ html body .ot{--orange:#f04510;--cream:#fdf6e8;--ink:#1a0902;position:relative;w
 
 @keyframes ot-rise{from{opacity:0;translate:0 34px}}
 @keyframes ot-drift{to{translate:-7% 0}}
-@media (max-width:1240px){
+@media (max-width:900px){
   .ot .ph{padding-top:110px}
 }
 @media (max-width:600px){
@@ -78,3 +78,6 @@ html body .ot :is(.service-entry,.price-card) h2{font-size:24px!important}
 /* keep the frame's top margin inside the page background */
 html:has(.ot){background:#2a0c02!important}
 html body:has(.ot){display:flow-root}
+
+/* Keep small service and price text readable on every screen */
+html body .ot :is(.service-entry,.price-card) :is(p,small,span,a){font-size:max(11px,1em)}

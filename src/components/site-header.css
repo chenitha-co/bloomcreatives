@@ -11,7 +11,15 @@
 .gnav .gnav-social a:hover{translate:0 -3px}
 #about,#services{scroll-margin-top:110px}
 @keyframes gnav-in{from{opacity:0;translate:-50% -30px}}
-@media (max-width:1240px){
+@media (min-width:901px) and (max-width:1240px){
+  .gnav{gap:8px;padding:8px 10px}
+  .gnav-links{font-size:12px}
+  .gnav .gnav-links a{padding:10px 8px}
+  .gnav-logo{font-size:17px}
+  .gnav .gnav-social{gap:4px}
+  .gnav .gnav-social a{width:30px;height:30px;font-size:12px}
+}
+@media (max-width:900px){
   .gnav{flex-wrap:wrap;row-gap:8px;border-radius:28px}
   .gnav-links{order:3;width:100%;justify-content:safe center}
 }
@@ -23,3 +31,4 @@
   .gnav .gnav-social a{width:32px;height:32px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.gnav{animation:none;transition:none}}
+@media (min-width:601px) and (max-width:900px){.gnav .gnav-links a{padding:10px 8px;font-size:12px}}
