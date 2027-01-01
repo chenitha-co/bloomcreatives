@@ -42,9 +42,9 @@ export default function SiteFooter() {
       <b>bloom</b>
       <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="of-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7a52e0"/><stop offset="1" stopColor="#2d1b69"/></linearGradient>
-          <linearGradient id="of-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5b34c4"/><stop offset="1" stopColor="#1e1145"/></linearGradient>
-          <linearGradient id="of-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2092"/><stop offset="1" stopColor="#07060b"/></linearGradient>
+          <linearGradient id="of-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6679fa"/><stop offset="1" stopColor="#31108a"/></linearGradient>
+          <linearGradient id="of-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5c22f5"/><stop offset="1" stopColor="#1d0a58"/></linearGradient>
+          <linearGradient id="of-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4612c9"/><stop offset="1" stopColor="#07060b"/></linearGradient>
         </defs>
         <path fill="url(#of-far)" d="M0 95C120 45 230 55 350 100S600 120 760 70 1040 25 1200 80V260H0Z"/>
         <path fill="url(#of-mid)" d="M0 110C150 105 260 170 420 145S640 70 820 110s250 55 380 25V260H0Z"/>
