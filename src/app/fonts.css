@@ -1,3 +1,2 @@
-@font-face{font-family:"Archivo Black";src:url("../../assets/fonts/ArchivoBlack-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-:root{--display:"Archivo Black","Arial Black",sans-serif;--frame-w:calc(min(100vw,1440px) / 736 * 640);--frame-top:calc(min(100vw,1440px) / 736 * 39)}
+:root{--display:'Outfit',Arial,sans-serif;--frame-w:calc(min(100vw,1440px) / 736 * 640);--frame-top:calc(min(100vw,1440px) / 736 * 39)}
 @media (max-width:900px){:root{--frame-w:min(620px,100% - 20px);--frame-top:12px}}

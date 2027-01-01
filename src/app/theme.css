@@ -2,7 +2,7 @@
 html body:has(.ot){background:radial-gradient(ellipse 60% 30% at 0 8%,#8a3000,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 80%,#7a2b00,transparent 70%),#2a0c02!important;background-attachment:fixed!important}
 body:has(.ot)::before,body:has(.ot)::after{display:none!important}
 
-html body .ot{--orange:#f04510;--cream:#fdf6e8;--ink:#1a0902;position:relative;width:var(--frame-w);min-height:0;margin:var(--frame-top) auto 20px;padding:0;overflow:hidden;border:1px solid rgba(255,100,40,.55);border-radius:clamp(20px,3.4vw,43px);background:var(--ink)!important;box-shadow:0 40px 90px rgba(0,0,0,.45);color:var(--cream);font-family:"Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif}
+html body .ot{--orange:#f04510;--cream:#fdf6e8;--ink:#1a0902;position:relative;width:var(--frame-w);min-height:0;margin:var(--frame-top) auto 20px;padding:0;overflow:hidden;border:1px solid rgba(255,100,40,.55);border-radius:clamp(20px,3.4vw,43px);background:var(--ink)!important;box-shadow:0 40px 90px rgba(0,0,0,.45);color:var(--cream);font-family:'Outfit',Arial,sans-serif}
 .ot h1,.ot h2,.ot h3,.ot p,.ot a,.ot button,.ot input,.ot select,.ot textarea,.ot label,.ot strong{font-family:inherit!important}
 .ot h1,.ot h2,.ot h3{font-weight:400!important;letter-spacing:-.035em!important;line-height:.95!important;text-transform:none!important;color:inherit!important}
 .ot h1 span,.ot h2 span,.ot h3 span{background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;color:var(--orange)!important}
@@ -70,8 +70,8 @@ html body .ot .premium-art strong{color:#fdf6e8!important;-webkit-text-fill-colo
 html body .ot .premium-art strong i{color:var(--orange)!important;-webkit-text-fill-color:var(--orange)}
 html body .ot .premium-card .premium-copy h3 span,html body .ot :is(.contact-form,.feedback-form) h2 span{color:var(--orange)!important;-webkit-text-fill-color:var(--orange)}
 
-/* Archivo Black display type */
-html body .ot :is(h1,h2,h3),html body .ot .ph-watermark,html body .ot .price-values strong{font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.02em!important}
+/* Outfit display type */
+html body .ot :is(h1,h2,h3),html body .ot .ph-watermark,html body .ot .price-values strong{font-family:var(--display)!important;font-weight:700!important;letter-spacing:-.02em!important}
 html body .ot :is(h1,h2,h3){line-height:1.08!important}
 html body .ot .ph h1{font-size:clamp(34px,5.8vw,82px)!important;line-height:1.02!important}
 html body .ot :is(.service-entry,.price-card) h2{font-size:24px!important}
