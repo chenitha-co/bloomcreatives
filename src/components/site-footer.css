@@ -25,3 +25,15 @@ html body .of .of-copy{margin:clamp(30px,4cqi,56px) 0 0;text-align:center;font-s
 .of .of-social a[aria-label="Fiverr"] svg{width:27px;height:27px}
 /* Taller stacked layout on phones: keep the cream behind the links */
 @container (max-width:760px){.of{background:linear-gradient(#fdf6e8 0,#fdf6e8 66%,#cbbaf7 78%,#8f6be8 89%,#5b34c4)}.of .of-top nav a{color:#332c4a}}
+
+/* Blend into the page: start on the page background and fade into the purple landscape */
+.of{background:linear-gradient(#0b0814 0,#0b0814 30%,#1e1145 55%,#3a2092 76%,#5b34c4);color:#fdf6e8}
+.of-brand img{filter:none}
+html body .of .of-brand p{color:#cfc8e4}
+.of .of-social a{border-color:rgba(253,246,232,.22);color:#fdf6e8}
+.of .of-social a:hover{background:#fdf6e8;color:#2d1b69}
+html body .of h3{color:#fdf6e8!important}
+.of .of-top nav a{color:#cfc8e4}
+.of .of-top nav a:hover{color:#fff}
+html body .of .of-copy{color:#fdf6e8}
+@container (max-width:760px){.of{background:linear-gradient(#0b0814 0,#0b0814 52%,#1e1145 70%,#3a2092 85%,#5b34c4)}.of .of-top nav a{color:#cfc8e4}}
