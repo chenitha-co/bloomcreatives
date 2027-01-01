@@ -1,15 +1,28 @@
-.of{padding:clamp(44px,6vw,80px) 26px 26px;border-top:1px solid rgba(255,240,225,.14);text-align:center;color:#fdf6e8;font-family:'Outfit',Arial,sans-serif;box-sizing:border-box}
+.of{padding:var(--pad-y) var(--pad-x) 26px;border-top:1px solid rgba(169,139,255,.18);text-align:center;color:#fdf6e8;background:#07060b;font-family:'Outfit',Arial,sans-serif;box-sizing:border-box}
+.of *{box-sizing:border-box}
 .of a{color:inherit;text-decoration:none}
-html body .of h2{margin:0;padding:0;font-family:var(--display)!important;font-weight:700!important;font-size:clamp(30px,4.6vw,60px)!important;line-height:1.05!important;letter-spacing:-.02em!important;text-transform:none!important;color:#fdf6e8!important}
-html body .of h2 span{background:none!important;animation:none!important;color:#f04510!important;-webkit-text-fill-color:#f04510!important}
-.of p{margin:14px 0 0;font-size:14px;opacity:.75}
-.of .of-cta{display:inline-flex;align-items:center;gap:22px;margin-top:24px;padding:5px 5px 5px 20px;border:1px solid rgba(255,240,225,.75);border-radius:99px;font-size:13px}
-.of-cta i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fdf6e8;color:#f04510;transition:rotate .35s}
-.of-cta:hover i{rotate:45deg}
-.of-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;font-size:12px;opacity:.7}
+html body .of h2{margin:0;padding:0;font-family:var(--display)!important;font-weight:700!important;font-size:clamp(26px,3.6vw,54px)!important;line-height:1.15!important;letter-spacing:-.02em!important;text-transform:none!important;color:#fdf6e8!important}
+html body .of h2 span{background:none!important;animation:none!important;color:#a98bff!important;-webkit-text-fill-color:#a98bff!important}
+.of p{margin:14px auto 0;max-width:36em;font-size:var(--t-m);line-height:1.5;opacity:.72}
+.of .of-cta{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:15px 30px;border-radius:12px;background:#fdf6e8;color:#1e1145;font-size:var(--t-m);font-weight:600;transition:translate .25s,box-shadow .25s}
+.of .of-cta:hover{translate:0 -3px;box-shadow:0 14px 34px rgba(139,100,255,.35)}
+.of-strip{overflow:hidden;margin-top:clamp(28px,4vw,56px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.of-track{display:flex;width:max-content;animation:of-scroll 28s linear infinite}
+.of-track ul{display:flex;gap:12px;margin:0;padding:0 12px 0 0;list-style:none}
+.of-track li{display:flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid rgba(169,139,255,.2);border-radius:12px;background:#0f0b1d;font-size:var(--t-s);white-space:nowrap}
+.of-track svg{color:#a98bff}
+.of-card{margin-top:clamp(28px,4vw,56px);padding:clamp(20px,3vw,40px);border:1px solid rgba(169,139,255,.22);border-radius:20px;background:linear-gradient(140deg,#2d1b69,#140c30 70%);text-align:left}
+html body .of h3{margin:0;font-family:var(--display)!important;font-weight:700!important;font-size:var(--t-l)!important;line-height:1.2!important;letter-spacing:-.02em!important;text-transform:none!important;color:#fdf6e8!important}
+.of-card p{margin:10px 0 0}
+.of-card>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--gap);margin-top:20px}
+.of-card a{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border:1px solid rgba(253,246,232,.18);border-radius:12px;background:rgba(253,246,232,.07);font-size:var(--t-m);font-weight:600;transition:background-color .25s,color .25s}
+.of-card a:hover{background:#fdf6e8;color:#1e1145}
+.of-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;font-size:var(--t-s);opacity:.7}
 .of-bottom span:last-child{display:flex;gap:18px}
-@media (max-width:600px){.of{padding-left:16px;padding-right:16px}}
-
-html body .of{padding:var(--pad-y) var(--pad-x) 26px}
-html body .of p{font-size:var(--t-m)}
-html body .of :is(.of-cta,.of-bottom){font-size:var(--t-s)}
+@keyframes of-scroll{to{translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){
+  .of-strip{-webkit-mask-image:none;mask-image:none}
+  .of-track{width:auto;animation:none}
+  .of-track ul{flex-wrap:wrap;justify-content:center;padding:0}
+  .of-track ul[aria-hidden]{display:none}
+}

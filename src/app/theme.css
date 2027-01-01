@@ -1,15 +1,15 @@
 /* Orange agency theme for the inner pages, matching the home page. */
-html body:has(.ot){background:radial-gradient(ellipse 60% 30% at 0 8%,#8a3000,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 80%,#7a2b00,transparent 70%),#2a0c02!important;background-attachment:fixed!important}
+html body:has(.ot){background:radial-gradient(ellipse 60% 30% at 0 8%,#2d1b69,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 80%,#1e1145,transparent 70%),#08060f!important;background-attachment:fixed!important}
 body:has(.ot)::before,body:has(.ot)::after{display:none!important}
 
-html body .ot{--orange:#f04510;--cream:#fdf6e8;--ink:#1a0902;position:relative;width:var(--frame-w);min-height:0;margin:var(--frame-top) auto 20px;padding:0;overflow:hidden;border:1px solid rgba(255,100,40,.55);border-radius:clamp(20px,3.4vw,43px);background:var(--ink)!important;box-shadow:0 40px 90px rgba(0,0,0,.45);color:var(--cream);font-family:'Outfit',Arial,sans-serif}
+html body .ot{--orange:#5b34c4;--cream:#fdf6e8;--ink:#0b0814;position:relative;width:var(--frame-w);min-height:0;margin:var(--frame-top) auto 20px;padding:0;overflow:hidden;border:1px solid rgba(139,100,255,.55);border-radius:clamp(20px,3.4vw,43px);background:var(--ink)!important;box-shadow:0 40px 90px rgba(0,0,0,.45);color:var(--cream);font-family:'Outfit',Arial,sans-serif}
 .ot h1,.ot h2,.ot h3,.ot p,.ot a,.ot button,.ot input,.ot select,.ot textarea,.ot label,.ot strong{font-family:inherit!important}
 .ot h1,.ot h2,.ot h3{font-weight:400!important;letter-spacing:-.035em!important;line-height:.95!important;text-transform:none!important;color:inherit!important}
 .ot h1 span,.ot h2 span,.ot h3 span{background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;color:var(--orange)!important}
 
 /* Hero */
-.ot .ph{position:relative;overflow:hidden;padding-top:76px;border-radius:0 0 clamp(20px,3vw,36px) clamp(20px,3vw,36px);background:radial-gradient(ellipse 40% 90% at 28% 20%,#ff7a12,transparent 100%),linear-gradient(100deg,#e75308,#d9460a 55%,#b5340d)}
-.ot .ph-watermark{position:absolute;right:-1%;bottom:-.2em;font-size:clamp(90px,19vw,270px);font-weight:600;line-height:1;letter-spacing:-.06em;color:rgba(255,170,90,.17);pointer-events:none;animation:ot-drift 14s ease-in-out infinite alternate}
+.ot .ph{position:relative;overflow:hidden;padding-top:76px;border-radius:0 0 clamp(20px,3vw,36px) clamp(20px,3vw,36px);background:radial-gradient(ellipse 40% 90% at 28% 20%,#6a3fd1,transparent 100%),linear-gradient(100deg,#34207a,#2a1866 55%,#150c33)}
+.ot .ph-watermark{position:absolute;right:-1%;bottom:-.2em;font-size:clamp(90px,19vw,270px);font-weight:600;line-height:1;letter-spacing:-.06em;color:rgba(169,139,255,.17);pointer-events:none;animation:ot-drift 14s ease-in-out infinite alternate}
 .ot .ph-copy{position:relative;padding:clamp(48px,7vw,96px) 26px clamp(40px,5vw,70px);color:var(--cream)}
 .ot .ph-copy>*{animation:ot-rise .9s cubic-bezier(.16,1,.3,1) backwards}
 .ot .ph-copy>:nth-child(2){animation-delay:.1s}.ot .ph-copy>:nth-child(3){animation-delay:.2s}.ot .ph-copy>:nth-child(4){animation-delay:.3s}
@@ -28,7 +28,7 @@ html body .ot{--orange:#f04510;--cream:#fdf6e8;--ink:#1a0902;position:relative;w
 .ot .service-entry,.ot .price-card,.ot .gallery-card,.ot .template-card,.ot .premium-card,.ot .contact-form,.ot .feedback-form,.ot .contact-aside,.ot .approved-feedback-card{background:var(--cream)!important;color:var(--ink)!important;border:0!important;border-radius:20px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .ot .service-entry:nth-child(3n+2),.ot .price-card:nth-child(3n+2),.ot .contact-aside{background:var(--orange)!important;color:var(--cream)!important}
 .ot .service-entry,.ot .price-card,.ot .gallery-card,.ot .template-card{transition:translate .35s,box-shadow .35s,opacity .7s,transform .7s!important}
-.ot .service-entry:hover,.ot .price-card:hover,.ot .gallery-card:hover,.ot .template-card:hover{translate:0 -6px;box-shadow:0 20px 40px rgba(240,69,16,.25)!important}
+.ot .service-entry:hover,.ot .price-card:hover,.ot .gallery-card:hover,.ot .template-card:hover{translate:0 -6px;box-shadow:0 20px 40px rgba(91,52,196,.25)!important}
 .ot :is(.service-entry,.price-card,.gallery-card,.template-card,.premium-card,.contact-form,.feedback-form,.contact-aside,.approved-feedback-card) :is(p,small,span,strong,label,a,time,h2,h3):not(.template-cover, .template-cover *, .premium-art *, .template-open, .premium-access a){color:inherit!important;-webkit-text-fill-color:currentColor}
 .ot :is(.contact-form,.feedback-form) h2 span,.ot .premium-copy h3 span{color:var(--orange)!important}
 .ot .service-catalog{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))!important;gap:10px!important;border:0!important}
@@ -49,7 +49,7 @@ html body .ot{--orange:#f04510;--cream:#fdf6e8;--ink:#1a0902;position:relative;w
 .ot .store-categories button.active{background:var(--orange)!important;border-color:var(--orange)!important}
 
 /* Forms and buttons */
-.ot :is(.contact-form,.feedback-form) :is(input,select,textarea){background:#fff!important;color:var(--ink)!important;border:1px solid rgba(26,9,2,.18)!important;border-radius:12px!important}
+.ot :is(.contact-form,.feedback-form) :is(input,select,textarea){background:#fff!important;color:var(--ink)!important;border:1px solid rgba(11,8,20,.18)!important;border-radius:12px!important}
 .ot :is(.contact-form,.feedback-form) :is(input,select,textarea):focus-visible{outline:2px solid var(--orange)!important}
 .ot :is(.contact-submit,.footer-cta,.template-open,.premium-access a){background:var(--orange)!important;color:#fff!important;border:0!important;border-radius:99px!important;-webkit-text-fill-color:#fff}
 .ot .text-link{color:var(--orange)!important}
@@ -76,7 +76,7 @@ html body .ot :is(h1,h2,h3){line-height:1.08!important}
 html body .ot .ph h1{font-size:clamp(34px,5.8vw,82px)!important;line-height:1.02!important}
 html body .ot :is(.service-entry,.price-card) h2{font-size:24px!important}
 /* keep the frame's top margin inside the page background */
-html:has(.ot){background:#2a0c02!important}
+html:has(.ot){background:#08060f!important}
 html body:has(.ot){display:flow-root}
 
 /* Keep small service and price text readable on every screen */
@@ -93,3 +93,8 @@ html body .ot :is(.service-entry,.price-card){padding:clamp(18px,1.8vw,34px)!imp
 html body .ot :is(.service-entry,.price-card) h2{font-size:var(--t-l)!important}
 html body .ot :is(.service-entry,.price-card) :is(p,small,span,a){font-size:var(--t-s)}
 html body .ot :is(.service-entry,.price-card) p{font-size:var(--t-m);line-height:1.45}
+
+/* Lighter purple for accent text on dark backgrounds */
+html body .ot .section-wrap h2 span,html body .ot .text-link{color:#a98bff!important;-webkit-text-fill-color:#a98bff!important}
+html body .ot :is(.contact-form,.feedback-form,.premium-card) h2 span,html body .ot .premium-card h3 span{color:#5b34c4!important;-webkit-text-fill-color:#5b34c4!important}
+html body .ot .contact-aside h2 span,html body .ot .contact-aside .text-link{color:#ded3ff!important;-webkit-text-fill-color:#ded3ff!important}
