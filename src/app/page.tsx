@@ -102,8 +102,8 @@ export default function Home() {
             <span><Words text="grow and stand out" accent /></span>
           </h2>
 
-          <div className={`${s.abs} ${s.photo}`} style={at(13, 135, 249, 299)} data-reveal>
-            <div data-parallax="4"><Image src={portrait} alt="Chenitha Kodithuwakku" fill sizes="(max-width: 900px) 100vw, 480px" /></div>
+          <div className={`${s.abs} ${s.photo} ${s.asIs}`} style={at(13, 135, 239, 299)} data-reveal>
+            <div><Image src="/assets/about-portrait.jpg" alt="Person using a phone beside the BLOOM logo" fill unoptimized sizes="(max-width: 900px) 100vw, 480px" /></div>
           </div>
           <p className={`${s.abs} ${s.lead}`} style={at(320, 134, 307)} data-reveal>We bring together design and strategy to create brands that feel right and perform even better. Every decision we make is focused on growth, clarity, and long-term impact.</p>
           <p className={`${s.abs} ${s.small}`} style={at(320, 196, 170)} data-reveal>A studio focused on real results, not just visuals — building brands that perform, grow, and stand out in a competitive market.</p>

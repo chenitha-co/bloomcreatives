@@ -176,3 +176,8 @@
 
 /* Lighter purple for accent words on dark backgrounds */
 .page .accent{color:#a98bff}
+
+/* About photo: the supplied image exactly as it is, with no crop, filter or movement */
+.page .asIs>div{inset:0}
+.page .asIs img{object-fit:contain;filter:none}
+@media (max-width:900px){.page .asIs{height:auto;aspect-ratio:895/1120}}
